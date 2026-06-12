@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bingosko - Software de Bingo Profesional</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎰</text></svg>">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1 class="brand-title">🎰 Bingosko <span class="version-badge">Pro v2.5</span></h1>
+        <div>
+            <select id="theme-select" onchange="changeTheme(this.value)">
+                <option value="default">🎨 Clásico Ejecutivo</option>
+                <option value="neon">🎨 Cyber Neón</option>
+                <option value="retro">🎨 Salón Retro</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="main-panel">
+        <div class="current-ball-zone">
+            <div>
+                <h2>Última Bola</h2>
+                <div id="current-ball" class="ball-big">-</div>
+            </div>
+            <div>
+                <button class="btn btn-draw" onclick="drawBall()">🔮 Sacar Bola</button>
+                <button class="btn btn-reset" onclick="resetGame()">Reiniciar</button>
+                <div class="toggle-voice-container">
+                    <label><input type="checkbox" id="voice-toggle" checked> Locución de voz</label>
+                </div>
+            </div>
+        </div>
+        <div class="board-grid" id="main-board"></div>
+    </main>
+
+    <aside class="side-panel">
+        <h2>🎟️ Obtener Boletos</h2>
+        
+        <div class="form-group">
+            <label class="field-label">🎮 Modo de Juego:</label>
+            <select id="game-mode" onchange="toggleGameMode(this.value)">
+                <option value="free">🆓 Jugar Gratis (Sin Dinero / Demo)</option>
+                <option value="real">💰 Modo Oficial (Bizum / Tarjeta / PayPal)</option>
+            </select>
+        </div>
+
+        <div class="action-box">
+            <p id="price-tag">Precio: <span class="price-demo">0,00€ (Demo)</span></p>
+            <button id="action-ticket-btn" class="btn btn-block" onclick="handleTicketAction()">🎟️ Generar Cartón Gratis</button>
+        </div>
+
+        <div class="form-group">
+            <label class="field-label">✏️ Herramienta de Tachar:</label>
+            <select id="marker-mode">
+                <option value="pencil">Lápiz (Cruz X)</option>
+                <option value="chip">Ficha de Color</option>
+                <option value="punch">Troquelado</option>
+            </select>
+        </div>
+
+        <div class="ticket-container" id="tickets-wrapper"></div>
+    </aside>
+</div>
+
+<div class="modal" id="payment-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>💳 Pago Seguro - Bingosko</h3>
+            <button class="close-modal" onclick="closePaymentModal()">&times;</button>
+        </div>
+        <p>Pasarela de cobro para: <strong>1 Cartón Oficial (1,50€)</strong></p>
+        
+        <div class="payment-options">
+            <button class="pay-method-btn" onclick="selectPayment('bizum')">
+                <span>📱 Bizum</span> <span class="dot-bizum">●</span>
+            </button>
+            <button class="pay-method-btn" onclick="selectPayment('paypal')">
+                <span>💳 PayPal</span> <span class="dot-paypal">●</span>
+            </button>
+            <button class="pay-method-btn" onclick="selectPayment('card')">
+                <span>🔑 Tarjeta Bancaria</span> <span class="dot-card">●</span>
+            </button>
+        </div>
+
+        <div id="details-bizum" class="payment-details">
+            <div class="input-group">
+                <label>Número de Teléfono</label>
+                <input type="tel" placeholder="600 000 000" maxlength="9">
+            </div>
+            <button class="btn btn-block btn-bizum-pay" onclick="processMockPayment('Bizum')">Pagar 1,50€ con Bizum</button>
+        </div>
+
+        <div id="details-paypal" class="payment-details">
+            <p class="paypal-notice">Serás redirigido al entorno seguro de PayPal.</p>
+            <button class="btn btn-block btn-paypal-pay" onclick="processMockPayment('PayPal')">Ir a PayPal</button>
+        </div>
+
+        <div id="details-card" class="payment-details">
+            <div class="input-group">
+                <label>Número de Tarjeta</label>
+                <input type="text" placeholder="💳 4000 1234 5678 9010">
+            </div>
+            <div class="card-extra-fields">
+                <div class="input-group flex-2">
+                    <label>Caducidad</label>
+                    <input type="text" placeholder="MM/AA" maxlength="5">
+                </div>
+                <div class="input-group flex-1">
+                    <label>CVC</label>
+                    <input type="text" placeholder="123" maxlength="3">
+                </div>
+            </div>
+            <button class="btn btn-block" onclick="processMockPayment('Tarjeta')">Pagar 1,50€</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
